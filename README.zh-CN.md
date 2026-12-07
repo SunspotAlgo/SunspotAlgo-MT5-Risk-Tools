@@ -7,15 +7,20 @@
 1. **[`SunspotAlgo_MT5_Risk_Lock.mq5`](./src/SunspotAlgo_MT5_Risk_Lock.mq5)**（`v2.26`）—— **以损定仓下单面板**（支持市价执行、挂单埋伏、回撤挂单）。
 2. **[`SunspotAlgo_MT5_Auto_Manager.mq5`](./src/SunspotAlgo_MT5_Auto_Manager.mq5)**（`v4.33`）—— **自动仓位管理系统**（支持自动保本、追踪止盈、分批止盈、坏报价防线与挂单超时撤单）。
 
-> **使用边界**：这两款工具**不判断方向、不自动喊单、不承诺任何收益**。交易方向与计划始终由交易者自己决定，工具只负责把「先定风险，再下单与管理仓位」的执行流程标准化。本仓库完全免费开源，独立于 [MiX TradingView 信号指标](https://sunspotalgo.com/)。
+> **使用边界**：这两款工具**不判断方向、不自动喊单、不承诺任何收益**。交易方向与计划始终由交易者自己决定，工具只负责把「先定风险，再下单与管理仓位」的执行流程标准化。本仓库完全免费开源，独立于 [MiX TradingView 信号指标](https://sunspotalgo.com/zh/)。
 
 ---
 
 ## 配套免费工具与官方入口
 
-- **SunspotAlgo 官方网站：** https://sunspotalgo.com/
-- **免费在线以损定仓计算器（外汇 / 黄金 XAUUSD / 加密货币 MT5 规格）：** https://sunspotalgo.com/tools/position-sizing/
-- **MT5 风控工具完整使用说明：** https://sunspotalgo.com/docs/mt5-tools/
+- **SunspotAlgo 官方网站：** https://sunspotalgo.com/zh/
+- **免费在线以损定仓计算器（外汇 / 黄金 XAUUSD / 加密货币 MT5 规格）：** https://sunspotalgo.com/zh/tools/position-sizing/
+- **免费 ATR 止损计算器：** https://sunspotalgo.com/zh/tools/atr-stop-loss-calculator/
+- **免费风险回报与交易期望值计算器：** https://sunspotalgo.com/zh/tools/risk-reward-calculator/
+- **免费回撤恢复与连亏计算器：** https://sunspotalgo.com/zh/tools/drawdown-recovery-calculator/
+- **如何验证 TradingView 指标是否收盘不重绘：** https://sunspotalgo.com/zh/docs/non-repainting-indicator-verification/
+- **Trend Cloud —— 免费 TradingView 趋势指标说明：** https://sunspotalgo.com/zh/docs/ema-cloud/
+- **MT5 风控工具完整使用说明：** https://sunspotalgo.com/zh/docs/mt5-tools/
 - **Telegram 公开频道（免费自动转发 MiX 4H 信号）：** https://t.me/SunspotSignal
 - **TradingView 指标主页（MiX 信号指标）：** https://www.tradingview.com/script/u7G1zSjA/
 
@@ -75,4 +80,4 @@
 
 外汇、黄金、指数及加密货币等杠杆交易具有高风险，可能导致本金全部损失。本开源工具基于 MIT 协议按「现状」提供，仅作交易执行与仓位计算辅助，不构成任何投资建议，也不对券商报价、网络延迟或交易结果承担责任。实盘使用前请务必在模拟盘完整测试所有参数。
 
-完整风险披露：https://sunspotalgo.com/risk/
+完整风险披露：https://sunspotalgo.com/zh/risk/

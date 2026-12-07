@@ -7,14 +7,19 @@ Two free, open-source MetaTrader 5 (MQL5) risk-management Expert Advisors built 
 1. **[`SunspotAlgo_MT5_Risk_Lock.mq5`](./src/SunspotAlgo_MT5_Risk_Lock.mq5)** (`v2.26`) — Risk-based position sizing & order execution panel (market, limit/stop pending, and pullback entry).
 2. **[`SunspotAlgo_MT5_Auto_Manager.mq5`](./src/SunspotAlgo_MT5_Auto_Manager.mq5)** (`v4.33`) — Post-entry position management dashboard (auto breakeven, R-based trailing stop, partial take-profit, hard TP protection, and pending-order timeout).
 
-> **Important:** These tools **do not** generate directional trade signals or place automated directional bets. You remain responsible for market direction, trade plans, and risk decisions. They are completely free and independent from the [MiX TradingView signal indicator](https://sunspotalgo.com/en/).
+> **Important:** These tools **do not** generate directional trade signals or place automated directional bets. You remain responsible for market direction, trade plans, and risk decisions. They are completely free and independent from the [MiX TradingView signal indicator](https://sunspotalgo.com/).
 
 ---
 
 ## Companion Free Web Tools & Official Links
 
-- **Official Website:** https://sunspotalgo.com/en/
-- **Free Web Position Size Calculator (Forex / Gold XAUUSD / Crypto / MT5 specs):** https://sunspotalgo.com/en/tools/position-sizing/
+- **Official Website:** https://sunspotalgo.com/
+- **Free Web Position Size Calculator (Forex / Gold XAUUSD / Crypto / MT5 specs):** https://sunspotalgo.com/tools/position-sizing/
+- **Free ATR Stop-Loss Calculator:** https://sunspotalgo.com/tools/atr-stop-loss-calculator/
+- **Free Risk–Reward & Trading Expectancy Calculator:** https://sunspotalgo.com/tools/risk-reward-calculator/
+- **Free Drawdown Recovery & Consecutive Loss Calculator:** https://sunspotalgo.com/tools/drawdown-recovery-calculator/
+- **How to Verify a Non-Repainting TradingView Indicator:** https://sunspotalgo.com/docs/non-repainting-indicator-verification/
+- **Trend Cloud — Free TradingView Trend Indicator:** https://sunspotalgo.com/docs/ema-cloud/
 - **Full MT5 Risk Tools Guide:** https://sunspotalgo.com/docs/mt5-tools/
 - **Telegram Public Channel (Free 4H MiX Signals):** https://t.me/SunspotSignal
 - **TradingView Script Page (MiX Indicator):** https://www.tradingview.com/script/u7G1zSjA/
