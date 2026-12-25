@@ -1,6 +1,6 @@
 //+------------------------------------------------------------------+
 //|                                    SunspotAlgo_MT5_Risk_Lock.mq5 |
-//|                 SunspotAlgo 以损定仓下单面板 (开源跨平台版 v2.26) |
+//|                 SunspotAlgo 以损定仓下单面板 (开源跨平台版 v2.27) |
 //| 官网: https://sunspotalgo.com/                                    |
 //| Telegram 免费 4H 信号频道: https://t.me/SunspotSignal             |
 //| TradingView 指标主页: https://www.tradingview.com/script/u7G1zSjA/|
@@ -9,7 +9,7 @@
 //--- 编译前请把 MetaEditor 的 CPU 架构设为 X64 Regular, 否则 Apple 芯片 Mac 会报 failed [568]
 #property copyright "SunspotAlgo"
 #property link      "https://sunspotalgo.com/"
-#property version   "2.26"
+#property version   "2.27"
 #property description "SunspotAlgo MT5 以损定仓下单面板 (开源跨平台版 Windows / macOS)"
 #property description "官网: https://sunspotalgo.com/"
 #property description "Telegram 免费4H信号频道: https://t.me/SunspotSignal"
@@ -18,6 +18,11 @@
 #include <Trade\Trade.mqh>
 
 CTrade trade;
+
+// ======================= 交易执行参数 =======================
+input group "=== A. 默认止盈设置 (可填可不填，可关闭) ==="
+input bool    Inp_Enable_Auto_TP        = true;            // 启用下单时自动附带默认止盈 [关闭则不设止盈]
+input double  Inp_Auto_TP_R             = 3.0;             // 默认止盈倍数 (R) [例如 3.0=3R; 设为 <=0 等同关闭]
 
 // ======================= 跨平台适配参数 =======================
 enum ENUM_UI_FONTSET {
@@ -334,7 +339,7 @@ void ReadInputsAndCalculate() {
 }
 
 //+------------------------------------------------------------------+
-//| 执行下单模块 (新增 3R 止盈自动计算逻辑)                          |
+//| 执行下单模块 (默认止盈可在参数中自定义倍数或关闭)                |
 //+------------------------------------------------------------------+
 void ExecuteOrder() {
     if(g_CalcLots <= 0 || g_WarningMsg != "") return;
@@ -355,18 +360,19 @@ void ExecuteOrder() {
     if(!OrderCalcMargin(oType, sym, g_CalcLots, g_EntryPrice, reqMargin)) { g_WarningMsg = "保证金测算失败"; return; }
     if(AccountInfoDouble(ACCOUNT_MARGIN_FREE) < reqMargin) { g_WarningMsg = "可用保证金不足"; return; }
 
-    // 【新增核心逻辑】自动计算 5R 止盈价 (隐式不显示)
-    // 逻辑：多空通用公式，(入场价 - 止损价) 即为 1R 带方向的距离。
-    double tpPrice = g_EntryPrice + (g_EntryPrice - g_SLPrice) * 3.0; 
-    
-    // 将 TP 价格格式化为当前品种的小数点精度，防止服务器拒单
-    int digits = (int)SymbolInfoInteger(sym, SYMBOL_DIGITS);
-    tpPrice = NormalizeDouble(tpPrice, digits);
+    // 可选默认止盈：关闭或倍数 <= 0 时传 0（不设止盈，留给手动或仓位管理 EA）
+    double tpPrice = 0.0;
+    if(Inp_Enable_Auto_TP && Inp_Auto_TP_R > 0.0) {
+        // 多空通用公式：(入场价 - 止损价) 即为 1R 带方向的距离
+        tpPrice = g_EntryPrice + (g_EntryPrice - g_SLPrice) * Inp_Auto_TP_R;
+        // 格式化为当前品种的小数点精度，防止服务器拒单
+        int digits = (int)SymbolInfoInteger(sym, SYMBOL_DIGITS);
+        tpPrice = NormalizeDouble(tpPrice, digits);
+    }
 
     string comment = "SunspotRisk_" + DoubleToString(g_ActualRisk, 2);
     bool res = false;
 
-    // 将原有的 tp 传参 0 替换为了我们计算出的 tpPrice
     if(g_OrderMode == 0) {
         res = g_IsBuy ? trade.Buy(g_CalcLots, sym, 0, g_SLPrice, tpPrice, comment) 
                       : trade.Sell(g_CalcLots, sym, 0, g_SLPrice, tpPrice, comment);

@@ -4,7 +4,7 @@
 
 两款面向 **MT5 手动交易者**的免费开源 MQL5 风控辅助 EA，完整支持 Windows 与 macOS（含 Wine / Retina 高分屏自适应）：
 
-1. **[`SunspotAlgo_MT5_Risk_Lock.mq5`](./src/SunspotAlgo_MT5_Risk_Lock.mq5)**（`v2.26`）—— **以损定仓下单面板**（支持市价执行、挂单埋伏、回撤挂单）。
+1. **[`SunspotAlgo_MT5_Risk_Lock.mq5`](./src/SunspotAlgo_MT5_Risk_Lock.mq5)**（`v2.27`）—— **以损定仓下单面板**（支持市价执行、挂单埋伏、回撤挂单与可选默认止盈）。
 2. **[`SunspotAlgo_MT5_Auto_Manager.mq5`](./src/SunspotAlgo_MT5_Auto_Manager.mq5)**（`v4.33`）—— **自动仓位管理系统**（支持自动保本、追踪止盈、分批止盈、坏报价防线与挂单超时撤单）。
 
 > **使用边界**：这两款工具**不判断方向、不自动喊单、不承诺任何收益**。交易方向与计划始终由交易者自己决定，工具只负责把「先定风险，再下单与管理仓位」的执行流程标准化。本仓库完全免费开源，独立于 [MiX TradingView 信号指标](https://sunspotalgo.com/zh/)。
@@ -26,7 +26,7 @@
 
 ---
 
-## 一、SunspotAlgo_MT5_Risk_Lock（v2.26）—— 以损定仓下单面板
+## 一、SunspotAlgo_MT5_Risk_Lock（v2.27）—— 以损定仓下单面板
 
 先确定这笔交易最多愿意亏损多少金额，再设置止损位，面板自动按当前 MT5 品种合约规格换算出可执行手数。
 
@@ -36,6 +36,7 @@
   - **市价执行**：立即按计划止损与风险金额市价开仓。
   - **挂单埋伏**：提前设定入场价与止损价挂单等待触发。
   - **回撤挂单**：按设定回撤比例自动生成挂单，避免追价。
+- **可选默认止盈**：支持在设置界面自定义下单自动附带的止盈倍数（`Inp_Auto_TP_R`，默认 `3.0R`），也可通过 `Inp_Enable_Auto_TP` 一键关闭（设为不填止盈，方便配合自动仓位管理 EA）。
 - **Windows / macOS 跨平台适配**：内置 Windows 与 macOS / Wine 字体方案，并修正高 DPI / Retina 屏字号二次放大问题（`Inp_FontSet`、`Inp_UIScale`、`Inp_FontScale`、`Inp_AutoFitFont`）。
 
 ### 界面预览

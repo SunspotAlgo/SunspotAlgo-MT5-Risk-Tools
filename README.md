@@ -4,7 +4,7 @@ English | [简体中文](./README.zh-CN.md)
 
 Two free, open-source MetaTrader 5 (MQL5) risk-management Expert Advisors built for **manual traders** on Windows and macOS (Wine / Retina DPI supported):
 
-1. **[`SunspotAlgo_MT5_Risk_Lock.mq5`](./src/SunspotAlgo_MT5_Risk_Lock.mq5)** (`v2.26`) — Risk-based position sizing & order execution panel (market, limit/stop pending, and pullback entry).
+1. **[`SunspotAlgo_MT5_Risk_Lock.mq5`](./src/SunspotAlgo_MT5_Risk_Lock.mq5)** (`v2.27`) — Risk-based position sizing & order execution panel (market, limit/stop pending, pullback entry, and optional default R take-profit).
 2. **[`SunspotAlgo_MT5_Auto_Manager.mq5`](./src/SunspotAlgo_MT5_Auto_Manager.mq5)** (`v4.33`) — Post-entry position management dashboard (auto breakeven, R-based trailing stop, partial take-profit, hard TP protection, and pending-order timeout).
 
 > **Important:** These tools **do not** generate directional trade signals or place automated directional bets. You remain responsible for market direction, trade plans, and risk decisions. They are completely free and independent from the [MiX TradingView signal indicator](https://sunspotalgo.com/).
@@ -26,7 +26,7 @@ Two free, open-source MetaTrader 5 (MQL5) risk-management Expert Advisors built 
 
 ---
 
-## 1. SunspotAlgo_MT5_Risk_Lock (`v2.26`) — Position Sizing & Execution Panel
+## 1. SunspotAlgo_MT5_Risk_Lock (`v2.27`) — Position Sizing & Execution Panel
 
 Define your maximum acceptable dollar risk first, set your stop-loss, and let the panel calculate executable lot size automatically before opening a trade.
 
@@ -36,6 +36,7 @@ Define your maximum acceptable dollar risk first, set your stop-loss, and let th
   - **Market Execution:** Immediate entry with pre-calculated risk and stop-loss.
   - **Pending Entry:** Limit/stop order at a planned entry price.
   - **Pullback Pending:** Automatic pullback entry based on configurable retrace percentage.
+- **Optional default take-profit:** Configure a default R-multiple take-profit (`Inp_Auto_TP_R`, default `3.0R`) or disable it (`Inp_Enable_Auto_TP = false`) when managing exits manually or with the Auto Manager EA.
 - **Cross-platform DPI & font scaling:** Built-in Windows and macOS / Wine font presets with Retina DPI compensation (`Inp_FontSet`, `Inp_UIScale`, `Inp_FontScale`, `Inp_AutoFitFont`).
 
 ### Screenshots
