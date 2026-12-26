@@ -21,7 +21,7 @@
 - **如何验证 TradingView 指标是否收盘不重绘：** https://sunspotalgo.com/zh/docs/non-repainting-indicator-verification/
 - **Trend Cloud —— 免费 TradingView 趋势指标说明：** https://sunspotalgo.com/zh/docs/ema-cloud/
 - **MT5 风控工具完整使用说明：** https://sunspotalgo.com/zh/docs/mt5-tools/
-- **Telegram 公开频道（免费自动转发 MiX 4H 信号）：** https://t.me/SunspotSignal
+- **Telegram 公开频道（自动转发 MiX 4H 信号）：** https://t.me/+zbo8vmXsRjNhZDM0
 - **TradingView 指标主页（MiX 信号指标）：** https://www.tradingview.com/script/u7G1zSjA/
 
 ---

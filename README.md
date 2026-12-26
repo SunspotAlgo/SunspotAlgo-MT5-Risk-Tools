@@ -21,7 +21,7 @@ Two free, open-source MetaTrader 5 (MQL5) risk-management Expert Advisors built 
 - **How to Verify a Non-Repainting TradingView Indicator:** https://sunspotalgo.com/docs/non-repainting-indicator-verification/
 - **Trend Cloud — Free TradingView Trend Indicator:** https://sunspotalgo.com/docs/ema-cloud/
 - **Full MT5 Risk Tools Guide:** https://sunspotalgo.com/docs/mt5-tools/
-- **Telegram Public Channel (Free 4H MiX Signals):** https://t.me/SunspotSignal
+- **Telegram Public Channel (4H MiX Signals):** https://t.me/+zbo8vmXsRjNhZDM0
 - **TradingView Script Page (MiX Indicator):** https://www.tradingview.com/script/u7G1zSjA/
 
 ---
